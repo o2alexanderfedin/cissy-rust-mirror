@@ -1,7 +1,7 @@
 use super::*;
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct Csvline {
     pub(crate) field: *mut *mut Csvfield,
     pub(crate) fieldsize: u64,
@@ -10,7 +10,7 @@ pub(crate) struct Csvline {
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct Csvfield {
     pub(crate) data: *mut i8,
     pub(crate) len: u64,

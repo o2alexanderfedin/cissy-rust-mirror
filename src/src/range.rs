@@ -351,12 +351,7 @@ pub(crate) extern "C" fn parse_int_ranges(text: *const i8) -> *mut RangeElement 
                         && unsafe { *text.offset(i as isize) } as i32 <= '9' as i32
                     {
                         numbuf[numbufi as usize] = unsafe { *text.offset(i as isize) } as i8;
-                        {
-                            let __p = &mut numbufi;
-                            let __t = *__p;
-                            *__p += 1;
-                            __t
-                        };
+                        numbufi += 1;
                     } else if unsafe { *text.offset(i as isize) } as i32 == '-' as i32 {
                         if state & flag_dash != 0 {
                             eprintln!("error: too many dashes in range");
@@ -431,12 +426,7 @@ pub(crate) extern "C" fn parse_int_ranges(text: *const i8) -> *mut RangeElement 
                     }
                     break '__c17;
                 }
-                {
-                    let __p = &mut i;
-                    let __t = *__p;
-                    *__p += 1;
-                    __t
-                };
+                i += 1;
             }
         }
         if numbufi == 0 {

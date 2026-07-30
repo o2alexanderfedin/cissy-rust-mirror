@@ -26,12 +26,7 @@ pub(crate) extern "C" fn csvline_print_to_file(cline: &Csvline, fp: *mut FILE) -
                     };
                     break '__c0;
                 }
-                {
-                    let __p = &mut i;
-                    let __t = *__p;
-                    *__p += 1;
-                    __t
-                };
+                i += 1;
             }
         }
         unsafe { fprintf(fp, c"]".as_ptr() as *mut i8 as *const i8) };
@@ -78,12 +73,7 @@ pub(crate) extern "C" fn csvline_reset(ptr: &mut Csvline) -> () {
                 }
                 break '__c9;
             }
-            {
-                let __p = &mut i;
-                let __t = *__p;
-                *__p += 1;
-                __t
-            };
+            i += 1;
         }
     }
     (*ptr).current_idx = 0 as u64;
@@ -147,12 +137,7 @@ pub(crate) extern "C" fn csvline_add_field(
                     unsafe { *(*cline).field.offset(i as isize) = csvfield_create() };
                     break '__c10;
                 }
-                {
-                    let __p = &mut i;
-                    let __t = *__p;
-                    *__p += 1;
-                    __t
-                };
+                i += 1;
             }
         }
     }

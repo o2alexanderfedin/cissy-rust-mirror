@@ -125,12 +125,7 @@ pub(crate) extern "C" fn output_line(cline: *mut Csvline) -> () {
                         }
                         break '__c1;
                     }
-                    {
-                        let __p = &mut i;
-                        let __t = *__p;
-                        *__p += 1;
-                        __t
-                    };
+                    i += 1;
                 }
             }
         } else {
@@ -219,12 +214,7 @@ pub(crate) extern "C" fn output_line(cline: *mut Csvline) -> () {
                                                 }
                                                 break '__c4;
                                             }
-                                            {
-                                                let __p = &mut i;
-                                                let __t = *__p;
-                                                *__p += 1;
-                                                __t
-                                            };
+                                            i += 1;
                                         }
                                     }
                                     let last: i32 =
@@ -286,12 +276,7 @@ pub(crate) extern "C" fn output_line(cline: *mut Csvline) -> () {
                                                 }
                                                 break '__c5;
                                             }
-                                            {
-                                                let __p = &mut i;
-                                                let __t = *__p;
-                                                *__p += 1;
-                                                __t
-                                            };
+                                            i += 1;
                                         }
                                     }
                                     let last: i32 = col_cnt - 1;
@@ -457,12 +442,7 @@ pub(crate) extern "C" fn __main_inner(argc: i32, argv: *const *mut i8) -> Result
                     csvline_print_to_file(unsafe { &*cline }, __stdoutp);
                     break '__c8;
                 }
-                {
-                    let __p = &mut i;
-                    let __t = *__p;
-                    *__p += 1;
-                    __t
-                };
+                i += 1;
             }
         }
         unsafe {
